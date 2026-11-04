@@ -1,4 +1,6 @@
 import type { IconName } from "@/components/icons";
+import { workforceArticles } from "./workforce-docs";
+import { workforceAudience, workforceGroup } from "./workforce-navigation";
 
 export type DocSection = {
   id: string;
@@ -6,6 +8,9 @@ export type DocSection = {
   paragraphs?: string[];
   steps?: string[];
   bullets?: string[];
+  flow?: string[];
+  table?: { columns: string[]; rows: string[][] };
+  links?: { slug: string; label: string }[];
   callout?: { tone: "info" | "warning" | "success"; title: string; text: string };
 };
 
@@ -35,7 +40,7 @@ export const categories: Category[] = [
   { slug: "catalog-inventory", title: "Catalog & inventory", description: "Build activities, passes, bundles, extras, promos, and stock items.", icon: "catalog", accent: "orange" },
   { slug: "customers-products", title: "Customers & products", description: "Customer profiles, gift cards, vouchers, memberships, and forms.", icon: "customers", accent: "green" },
   { slug: "payments-pos", title: "Payments & POS", description: "Configure terminals, process payments, issue refunds, and close the day.", icon: "card", accent: "cyan" },
-  { slug: "workforce", title: "Workforce", description: "Schedules, time clock, leave, availability, documents, and approvals.", icon: "team", accent: "pink" },
+  { slug: "workforce", title: "Staff & employee portal", description: "Set up your team, plan shifts, record attendance and manage requests. Guides for managers and employees.", icon: "team", accent: "pink" },
   { slug: "crm-communications", title: "CRM & communications", description: "Customers, segments, email campaigns, automation, notifications, and the shared conversations inbox.", icon: "megaphone", accent: "amber" },
   { slug: "admin-troubleshooting", title: "Admin & troubleshooting", description: "Roles, access, location switching, settings, and common issue resolution.", icon: "settings", accent: "slate" },
 ];
@@ -323,11 +328,12 @@ export const articles: Article[] = [
     description: "Create positions, assign shifts, resolve conflicts, and publish the schedule to your team.",
     category: "workforce",
     minutes: 7,
-    updated: "2026-08-07",
-    keywords: ["staff", "schedule", "shift", "position", "publish"],
+    updated: "2026-11-03",
+    keywords: ["staff", "schedule", "shift", "position", "publish", "overnight", "copy previous week"],
     sections: [
-      { id: "prepare", title: "Prepare the schedule", steps: ["Create the positions used at the location.", "Confirm each team member’s position, availability, and employment status.", "Review Workforce Settings for opening hours, breaks, approvals, and labor guardrails."] },
-      { id: "build", title: "Build and publish", steps: ["Open Staff → Schedule and choose the week.", "Add shifts or apply a shift template.", "Assign team members and resolve overlaps, availability conflicts, or labor warnings.", "Review open shifts and estimated labor cost.", "Publish when the schedule is complete."] },
+      { id: "prepare", title: "Prepare the schedule", steps: ["Select the correct location and confirm its timezone.", "Create departments and positions in Staff → Team → Positions.", "Confirm the employee’s employment dates, effective position assignments and approved availability.", "Review Staff Settings for planned breaks, employee confirmation, approval policies and workload guardrails. Opening hours and closures are maintained separately."] },
+      { id: "build", title: "Build and publish", steps: ["Open Staff → Schedule → Planner and choose the day or week.", "Use Regular staff for named employees, Areas & shifts for coverage, or Party & activities for supported booked activities.", "Add a shift with its date, position, start/end times, planned break and eligible employee; leave it unassigned for open coverage.", "Save drafts and review overlap, availability, leave, position, closure and workload checks.", "Publish when ready. Employees see published assigned shifts; they cannot see planning drafts."], callout: { tone: "info", title: "Overnight shifts", text: "A shift starting at 10 PM and ending at 10 AM the next day belongs to its starting shift date. Multiple non-overlapping shifts can exist on the same date." } },
+      { id: "reuse", title: "Copy a week or use a template", steps: ["For recurring coverage, open the destination week and choose Copy previous week.", "Review ready shifts and skipped reasons. Existing shifts remain unchanged.", "Copy as drafts, edit the new week and publish.", "Alternatively create a reusable time pattern under Shift templates, then generate drafts for a date range, weekdays and position."], bullets: ["Outside availability means the copied time does not fit the employee’s approved pattern for the destination date.", "A template is optional; Add shift remains available for one-off work.", "Personal holiday-rate overrides are not copied to another week."] },
       { id: "changes", title: "Handle changes", paragraphs: ["After publishing, notify affected team members when editing or deleting shifts. Use the marketplace and approval flow for offers, swaps, and open-shift claims."], callout: { tone: "info", title: "Draft versus published", text: "Draft schedules are planning data. Employees should act only on the latest published schedule." } },
     ],
   },
@@ -337,12 +343,12 @@ export const articles: Article[] = [
     description: "Manage attendance exceptions, timesheets, leave requests, availability, and shift transfers.",
     category: "workforce",
     minutes: 6,
-    updated: "2026-08-07",
-    keywords: ["time clock", "timesheet", "leave", "availability", "approval"],
+    updated: "2026-11-03",
+    keywords: ["time clock", "timesheet", "leave", "availability", "approval", "paid break", "temporary staff"],
     sections: [
-      { id: "attendance", title: "Attendance workflow", steps: ["Employees clock in and out against the active location and scheduled shift.", "Managers review late arrivals, no-shows, missing clock-outs, and break exceptions.", "Correct entries with a reason and retain approval history.", "Approve timesheets before payroll export."] },
+      { id: "attendance", title: "Attendance workflow", steps: ["Employees open Clock in the employee portal and check their work profile/location.", "Use an enabled verification method to clock in. Unscheduled work must be permitted by the location policy.", "Select a saved paid/unpaid type when starting a break; end the break when returning, then clock out at the actual finish.", "Managers use Staff → Time & attendance to investigate exceptions, review corrections and approve recorded weeks."], callout: { tone: "info", title: "Hours appear automatically", text: "Employees do not need to submit a week for managers to see it. Closing the browser or screen does not itself create a checkout punch." } },
       { id: "leave", title: "Leave and availability", bullets: ["Availability indicates when a team member can normally work.", "Time off is a dated leave request requiring the configured approval.", "Shift marketplace handles offers, swaps, and open-shift claims."] },
-      { id: "reports", title: "Payroll readiness", paragraphs: ["Before exporting Payroll CSV, confirm the date range, resolve attendance exceptions, approve timesheets, and review overtime. The export reflects the active location only."], callout: { tone: "warning", title: "Timezone matters", text: "Incorrect location timezone or schedule settings can shift attendance and payroll dates." } },
+      { id: "reports", title: "Review recorded hours", paragraphs: ["Managers open Timesheets, choose a date range and status, and inspect daily sessions before approval. Staff Reports summarizes recorded hours and approved leave across selected dates. Recorded hours, overtime classifications and holiday-rate information are not a complete monetary payroll calculation."], callout: { tone: "warning", title: "Timezone matters", text: "Use the location timezone when entering historical punches. Overnight attendance stays on its starting work date; holiday reporting can split actual hours at calendar midnight." } },
     ],
   },
   {
@@ -670,6 +676,8 @@ export const articles: Article[] = [
   },
 ];
 
+articles.push(...workforceArticles);
+
 export function getCategory(slug: string) {
   return categories.find((category) => category.slug === slug);
 }
@@ -683,5 +691,16 @@ export function getArticlesByCategory(category: string) {
 }
 
 export function getRelatedArticles(article: Article, limit = 3) {
+  if (article.category === "workforce") {
+    const group = workforceGroup(article.slug);
+    const audience = workforceAudience(article.slug);
+    const score = (item: Article) =>
+      (workforceGroup(item.slug)?.id === group?.id ? 5 : 0) +
+      (workforceAudience(item.slug).some(value => audience.includes(value)) ? 2 : 0) +
+      item.keywords.filter(keyword => article.keywords.includes(keyword)).length;
+    return articles.filter(item => item.category === "workforce" && item.slug !== article.slug &&
+      (audience.includes("manager") || workforceAudience(item.slug).includes("employee")))
+      .sort((a,b) => score(b) - score(a)).slice(0,limit);
+  }
   return articles.filter((item) => item.category === article.category && item.slug !== article.slug).slice(0, limit);
 }

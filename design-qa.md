@@ -60,3 +60,18 @@
 ## Final result
 
 passed
+
+## Staff-reader documentation review — 4 November 2026
+
+Scope: editorial review of all 25 Staff/employee guides, plus structural checks across the 63-article registry. Other categories were link/structure checked, not re-audited against every application workflow.
+
+Reader walkthrough:
+1. **Find employee help — improved.** The Employees filter presents nine relevant guides, an employee starting point and task labels such as Your schedule & requests. Manager setup cards are hidden while that filter is selected. Employee-only articles keep their sidebar and related links relevant to employees. Evidence: `C:/AeroSports/audit/help-center-2026-11-04/03-employee-index-after.png`.
+2. **Prepare for a first shift — improved.** The portal guide now gives a five-action daily checklist, distinguishes shift acknowledgement from clock-in, explains automatic timesheet visibility and gives nontechnical sign-in recovery steps. The existing number lists and flow diagrams support scanning. Evidence: `C:/AeroSports/audit/help-center-2026-11-04/02-first-shift-guide.png`.
+3. **Resolve missing time — improved.** Shared guides label Employees and Managers sections, name the actual action/status to check, explain paid/unpaid missing breaks and direct the reader to the final request result. Searching missing break opened the intended correction guide. Evidence: `C:/AeroSports/audit/help-center-2026-11-04/05-correction-guide.png`.
+
+Content corrections: added Allow admin-app sign-in to the role instructions; explained fallback after manager access removal; corrected availability's Submit changes label and the employee schedule date-range instruction; removed CRM setup terminology from employee password recovery; clarified cancellation and temporary-worker responsibilities.
+
+Checks: final production export generated all 77 pages; TypeScript and ESLint passed. Registry checks verified unique article/section IDs, category/group membership, table column counts and related-task links. All 25 Staff guides appear in exactly one topic group; nine are employee-relevant.
+
+Limits: this was a reviewer walkthrough, not a comprehension study with newly hired staff. Full screen-reader testing and a fresh mobile-device walkthrough remain unverified. Search is usable through its input/results, but this run did not certify complete combobox keyboard/screen-reader behavior. No SaaS application, payroll or booking behavior changed, and the help center was not published.

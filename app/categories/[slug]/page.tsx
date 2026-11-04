@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArticleList } from "@/components/article-list";
 import { Icon } from "@/components/icons";
 import { categories, getArticlesByCategory, getCategory } from "@/lib/docs";
+import { WorkforceGuideIndex } from "@/components/workforce-guide-index";
 
 export function generateStaticParams() { return categories.map(({ slug }) => ({ slug })); }
 
@@ -25,7 +26,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
         <span className={`category-icon large accent-${category.accent}`}><Icon name={category.icon} size={28} /></span>
         <h1>{category.title}</h1><p>{category.description}</p><span className="guide-count">{items.length} step-by-step guides</span>
       </div></section>
-      <section className="shell narrow section category-articles"><ArticleList articles={items} /></section>
+      <section className="shell narrow section category-articles">{category.slug === "workforce" ?
+        <WorkforceGuideIndex articles={items.map(({slug,title,description,minutes})=>({slug,title,description,minutes}))} /> :
+        <ArticleList articles={items} />}</section>
     </main>
   );
 }

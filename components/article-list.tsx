@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Article } from "@/lib/docs";
 import { Icon } from "./icons";
 
-export function ArticleList({ articles, numbered = false }: { articles: Article[]; numbered?: boolean }) {
+export function ArticleList({ articles, numbered = false }: { articles: Pick<Article, "slug" | "title" | "description" | "minutes">[]; numbered?: boolean }) {
   return (
     <div className={numbered ? "article-list is-numbered" : "article-list"}>
       {articles.map((article, index) => (
